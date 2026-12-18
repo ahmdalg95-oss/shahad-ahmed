@@ -47,12 +47,14 @@ body.intro #fx{visibility:hidden}
 /* الافتتاحية: فيديو الظرف والختم */
 #gate{position:fixed;inset:0;z-index:50;background:var(--paper);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;transition:opacity 1.25s ease}
 #gate.out{opacity:0;pointer-events:none}
-.g-bg{position:absolute;inset:-50px;background:url(img/intro.webp) center/cover;filter:blur(26px);transition:opacity 1.8s}
+.g-bg{position:absolute;inset:0;background:url(img/intro-blur.jpg) center/cover;transition:opacity 1.8s}
 .fade .g-bg{opacity:0}
-.vwrap{position:relative;flex:none;width:min(max(100vw,min(56.25vh,116vw)),70vh);width:min(max(100vw,min(56.25svh,116vw)),70svh);aspect-ratio:9/16;-webkit-mask-image:linear-gradient(180deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(180deg,transparent,#000 3%,#000 97%,transparent)}
-.vwrap video{display:block;width:100%;height:100%;object-fit:cover;background:url(img/intro.webp) center/cover}
-@media (min-width:560px){.vwrap video{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}}
-.ring{position:absolute;left:50%;top:49.3%;width:22%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:1.5px solid rgba(255,246,220,.95);box-shadow:0 0 16px rgba(255,220,150,.85),inset 0 0 12px rgba(255,230,170,.5);animation:ring 2.2s ease-out infinite;pointer-events:none}
+.vwrap{position:relative;flex:none;width:100%;height:100%}
+.vwrap video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:var(--paper) url(img/intro.webp) center/cover;transform:translateZ(0)}
+.ring{width:calc(max(100vw,56.25vh)*.22);visibility:hidden}
+.ready .ring{visibility:visible}
+@media (min-aspect-ratio:3/4){.vwrap{width:auto;aspect-ratio:9/16}.ring{width:22%}}
+.ring{position:absolute;left:50%;top:49.3%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:1.5px solid rgba(255,246,220,.95);box-shadow:0 0 16px rgba(255,220,150,.85),inset 0 0 12px rgba(255,230,170,.5);animation:ring 2.2s ease-out infinite;pointer-events:none}
 @keyframes ring{from{transform:translate(-50%,-50%) scale(.9);opacity:1}to{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
 #open{position:absolute;left:50%;bottom:max(5.5vh,30px);transform:translateX(-50%);width:min(84vw,340px);padding:12px 18px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.85);background:rgba(255,250,244,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 14px 30px rgba(92,59,55,.22);cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .5s,transform .6s}
 .g-kick{font-family:var(--ui);font-weight:500;font-size:13.5px;line-height:1.6;color:var(--gold);display:flex;align-items:center;gap:10px}
@@ -60,19 +62,21 @@ body.intro #fx{visibility:hidden}
 .g-names{font-family:var(--names);font-weight:700;font-size:42px;line-height:1.5;color:var(--ink);display:flex;align-items:center;gap:.22em}
 .g-names i,.names i,.sign i{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-size:.52em;line-height:1;color:var(--rose)}
 .g-hint{font-family:var(--ui);font-weight:700;font-size:14.5px;line-height:1.6;color:var(--ink)}
-.go #open,.go .ring{opacity:0;pointer-events:none;animation:none}
+.go #open,.go .ring{opacity:0;pointer-events:none;animation:none;visibility:hidden}
+.go #open{transition:opacity .45s,transform .55s,visibility 0s .5s}
+#gate:not(.ready){cursor:progress}
 .go #open{transform:translateX(-50%) translateY(16px)}
 </style>
 <div id="gate">
   <div class="g-bg"></div>
   <div class="vwrap">
-    <video id="vid" muted playsinline webkit-playsinline preload="auto" poster="img/intro.webp" src="media/intro.mp4" aria-label="ظرف ورقي مختوم بختم شمع ذهبي بين ورد جوري وياسمين، ينكسر الختم وينفتح الظرف"></video>
+    <video id="vid" muted playsinline webkit-playsinline preload="auto" poster="img/intro.webp" disablepictureinpicture aria-label="ظرف ورقي مختوم بختم شمع ذهبي بين ورد جوري وياسمين، ينكسر الختم وينفتح الظرف"></video>
     <i class="ring"></i>
   </div>
   <button id="open" type="button">
     <span class="g-kick">دعوة عقد قران</span>
     <span class="g-names"><span>شهد</span><i>&amp;</i><span>أحمد</span></span>
-    <span class="g-hint" id="gHint">اضغط الختم لفتح الدعوة</span>
+    <span class="g-hint" id="gHint">جاري تجهيز الدعوة</span>
   </button>
 </div>
 
@@ -94,7 +98,7 @@ body.intro #fx{visibility:hidden}
 .hint{font-family:var(--ui);font-weight:500;font-size:12.5px;line-height:1.6;color:var(--gold);padding:6px 0 2px}
 /* لحظة الوصول */
 .opened .hero .art{animation:arrive 2.4s cubic-bezier(.2,.7,.2,1) both}
-@keyframes arrive{from{transform:scale(1.14);filter:blur(5px)}}
+@keyframes arrive{from{transform:scale(1.08)}}
 .opened .p{animation:rise 1.3s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*160ms + 900ms)}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 .opened .names{animation:write 1.9s cubic-bezier(.3,.6,.2,1) 1.2s both}
@@ -104,7 +108,7 @@ body.intro #fx{visibility:hidden}
 </style>
 <header class="hero">
   <div class="stage" id="heroStage">
-    <img class="art pre" src="img/mediterranean.webp" alt="إطار فني بأزهار بيضاء وفيلا حجرية تطل على البحر المتوسط">
+    <img class="art pre" fetchpriority="low" decoding="async" src="img/mediterranean.webp" alt="إطار فني بأزهار بيضاء وفيلا حجرية تطل على البحر المتوسط">
     <div class="hero-text">
       <p class="kicker p" style="--i:0">دعوة عقد قران</p>
       <h1 class="names"><span>شهد</span><i>&amp;</i><span>أحمد</span></h1>
@@ -328,6 +332,7 @@ function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;fx.
   motes=Array.from({length:16},()=>({x:Math.random()*W,y:Math.random()*H*.62,r:1+Math.random()*1.8,p:Math.random()*6.28,s:.5+Math.random(),vx:(Math.random()-.5)*.12,vy:-.05-Math.random()*.12}))}
 function petal(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.ro);ctx.scale(1,.55+.45*Math.sin(p.sw*1.7));ctx.globalAlpha=.50;ctx.fillStyle=p.c;ctx.beginPath();ctx.moveTo(0,-p.r);ctx.bezierCurveTo(p.r*.95,-p.r*.7,p.r*.8,p.r*.6,0,p.r);ctx.bezierCurveTo(-p.r*.8,p.r*.6,-p.r*.95,-p.r*.7,0,-p.r);ctx.fill();ctx.restore()}
 function frame(t){
+  if(document.body.classList.contains('intro')){requestAnimationFrame(frame);return}
   ctx.clearRect(0,0,W,H);
   const top=Math.max(0,1-scrollY/(H*.7));
   if(top>0){ctx.fillStyle='#ffe2a6';ctx.shadowColor='rgba(255,200,110,.95)';ctx.shadowBlur=9;
@@ -366,21 +371,34 @@ if(!reduce && 'IntersectionObserver' in window){
   },{threshold:.12});
   document.querySelectorAll('.lead, .wedding-date, .venue-name, .venue-time, #count, .month, .rsvp, .closing').forEach(item=>animator.observe(item));
 }
-/* الافتتاحية: يشتغل الفيديو ثم تظهر البطاقة */
-const gate=$('gate'),vid=$('vid');let started=false,shown=false;
+/* الافتتاحية: الفيديو يتحمّل كاملاً قبل السماح بالضغط، ثم يشتغل بسرعته الأصلية وتظهر البطاقة */
+const gate=$('gate'),vid=$('vid'),hint=$('gHint'),VSRC='media/intro.mp4',REVEAL_AT=8.3;
+let started=false,shown=false,ready=false;
+function setReady(){if(ready)return;ready=true;gate.classList.add('ready');hint.textContent='اضغط الختم لفتح الدعوة'}
+function useStream(){if(vid.getAttribute('src'))return;vid.src=VSRC;vid.load();vid.addEventListener('canplaythrough',setReady,{once:true});setTimeout(setReady,3500)}
+(async()=>{try{
+  const r=await fetch(VSRC,{priority:'high'});if(!r.ok||!r.body)throw 0;
+  const total=+r.headers.get('content-length')||0,rd=r.body.getReader(),parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;
+    if(total&&!ready)hint.textContent='جاري تجهيز الدعوة '+Math.min(99,Math.round(got/total*100))+'%'}
+  if(started||vid.getAttribute('src'))return;
+  vid.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));vid.load();
+  vid.addEventListener('loadeddata',setReady,{once:true});setTimeout(setReady,1200);
+}catch(e){useStream()}})();
+setTimeout(()=>{if(!ready)useStream()},14000);
 function done(){gate.remove();document.body.classList.remove('locked','intro')}
 function reveal(){if(shown)return;shown=true;
-  if(!reduce && wantsMusic && !swan.paused && swan.readyState>0 && Math.abs(swan.currentTime-7.6)>1.25)swan.currentTime=7.6;
+  if(!reduce && wantsMusic && !swan.paused && swan.readyState>0 && Math.abs(swan.currentTime-REVEAL_AT)>1.25)swan.currentTime=REVEAL_AT;
   scrollTo(0,0);document.body.classList.add('opened');gate.classList.add('out');setTimeout(done,1350)}
-function watch(){if(shown)return;const t=vid.currentTime;if(t>=6.6)gate.classList.add('fade');if(t>=8.5||vid.ended){reveal();return}requestAnimationFrame(watch)}
+function watch(){if(shown)return;const t=vid.currentTime;if(t>=6.6)gate.classList.add('fade');if(t>=REVEAL_AT||vid.ended){reveal();return}requestAnimationFrame(watch)}
 gate.addEventListener('click',()=>{
-  if(started)return;started=true;
+  if(started||!ready)return;started=true;
   vid.muted=true;
   playSwan();
   if(reduce){if(swan.readyState>0)swan.currentTime=8.25;reveal();return}
   gate.classList.add('go');
-  try{vid.playbackRate=1.12;const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>reveal())}catch(e){reveal();return}
   vid.addEventListener('error',reveal);
+  try{const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>reveal())}catch(e){reveal();return}
   requestAnimationFrame(watch);setTimeout(reveal,15000);
 });
 </script>
