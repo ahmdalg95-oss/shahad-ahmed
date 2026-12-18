@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دعوة شهد وأحمد المائية</title>
-<meta name="claude:search" content="Interactive Arabic wedding contract (aqd qiran) invitation for Shahad and Ahmed. Tap the gold wax seal to play a realistic envelope opening, then arrive at a watercolour marble pavilion on a lake at sunset with the names, date, time and hall. Below are a countdown, a December calendar with the day circled, and an attendance reply sent by WhatsApp. Glowing lanterns, drifting petals and soft music. A digital invitation, e-invite.">
+<meta name="claude:search" content="Interactive Arabic wedding contract (aqd qiran) invitation for Shahad and Ahmed. Tap the gold wax seal to play a realistic envelope opening, then arrive at a luxury Mediterranean coastal villa illustration in ivory, gold and royal blue with the names, date, time and hall. Below are a countdown, a December calendar with the day circled, and an attendance reply sent by WhatsApp. Glowing lanterns, drifting petals and soft music. A digital invitation, e-invite.">
 <style>
 /* مكان ساحر بالألوان المائية: مدخل الحديقة ثم قصر البحيرة، والنص بحبر بني دافئ على نفس ورق اللوحة، عمود واحد */
 :root{
@@ -74,22 +74,20 @@ body.intro #fx{visibility:hidden}
 </div>
 
 <style>
-/* البطاقة الأولى: قصر البحيرة */
+/* البطاقة الأولى: فيلا البحر المتوسط */
 .hero{display:flex;flex-direction:column;align-items:center;overflow:hidden}
-.hero .art{transform-origin:50% 30%;-webkit-mask-image:linear-gradient(180deg,#000 90%,transparent);mask-image:linear-gradient(180deg,#000 90%,transparent)}
-@media (min-width:520px){.hero .stage{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}}
-.shimmer{position:absolute;left:34.5%;top:40%;width:9%;height:9%;transform:translate(-50%,-50%);border-radius:50%;mix-blend-mode:screen;background:radial-gradient(ellipse,rgba(255,240,200,.9),rgba(255,230,180,0) 70%);animation:flick 2.6s ease-in-out infinite;pointer-events:none}
-.sun{position:absolute;left:34.6%;top:26.9%;width:20%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,236,190,.75),rgba(255,220,170,0) 65%);animation:sun 6s ease-in-out infinite alternate;pointer-events:none}
-@keyframes sun{from{opacity:.5;transform:translate(-50%,-50%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
-.hero-text{position:absolute;left:5%;right:5%;top:60.5%;bottom:1.5%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hero .stage{aspect-ratio:851/1848;overflow:hidden}
+.hero .art{transform-origin:50% 49%;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,#000 96%,transparent);mask-image:linear-gradient(180deg,#000 96%,transparent)}
+@media (min-width:520px){.hero .stage{-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}}
+.hero-text{position:absolute;left:13%;right:13%;top:33%;bottom:30%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .kicker{font-family:var(--ui);font-weight:500;font-size:calc(var(--u)*3.7);line-height:1.6;color:var(--gold);display:flex;align-items:center;gap:10px}
 .kicker::before,.kicker::after{content:"";width:calc(var(--u)*8);height:1px;background:var(--gold);opacity:.7}
-.names{font-family:var(--names);font-weight:700;font-size:calc(var(--u)*17.5);line-height:1.45;color:var(--ink);display:flex;align-items:center;gap:.2em}
+.names{font-family:var(--names);font-weight:700;font-size:calc(var(--u)*15);line-height:1.45;color:var(--ink);display:flex;align-items:center;gap:.2em}
 .rule{display:flex;align-items:center;gap:10px;color:var(--gold);margin:calc(var(--u)*.6) 0 calc(var(--u)*2)}
 .rule::before,.rule::after{content:"";width:calc(var(--u)*15);height:1px;background:currentColor;opacity:.7}
 .rule i{width:7px;height:7px;transform:rotate(45deg);border:1px solid currentColor}
-.when{font-weight:700;font-size:calc(var(--u)*5.3);line-height:1.75;color:var(--ink)}
-.where{font-size:calc(var(--u)*4.7);line-height:1.75}
+.when{font-weight:700;font-size:calc(var(--u)*4.7);line-height:1.75;color:var(--ink)}
+.where{font-size:calc(var(--u)*4.3);line-height:1.75}
 .hint{font-family:var(--ui);font-weight:500;font-size:12.5px;line-height:1.6;color:var(--gold);padding:6px 0 2px}
 /* لحظة الوصول */
 .opened .hero .art{animation:arrive 2.4s cubic-bezier(.2,.7,.2,1) both}
@@ -103,9 +101,7 @@ body.intro #fx{visibility:hidden}
 </style>
 <header class="hero">
   <div class="stage" id="heroStage">
-    <img class="art pre" src="img/lake.webp" alt="قصر رخامي بقبة على بحيرة وقت الغروب، حوله ورد جوري وفوانيس وصفصاف، بالألوان المائية">
-    <i class="sun"></i><i class="shimmer"></i>
-    <i class="glow" style="left:14.7%;top:16%"></i><i class="glow s" style="left:58.7%;top:29%;animation-delay:-.8s"></i><i class="glow s" style="left:83.7%;top:28.7%;animation-delay:-1.9s"></i>
+    <img class="art pre" src="img/mediterranean.webp" alt="إطار فني بأزهار بيضاء وفيلا حجرية تطل على البحر المتوسط">
     <div class="hero-text">
       <p class="kicker p" style="--i:0">دعوة عقد قران</p>
       <h1 class="names"><span>شهد</span><i>&amp;</i><span>أحمد</span></h1>
@@ -171,6 +167,41 @@ h2{font-family:var(--serif);font-weight:700;font-size:27px;line-height:1.6;color
 #music.off svg{opacity:.4}
 #music.off::after{content:"";position:absolute;width:26px;height:1.5px;background:var(--ink);transform:rotate(-45deg)}
 body:not(.intro) #music{display:flex}
+
+/* Royal Mediterranean invitation theme — does not affect the envelope intro. */
+.hero,main,#music{
+  --paper:#fbf5e9;--ink:#234e70;--text:#384e59;--gold:#987032;--rose:#a27b42;--line:rgba(152,112,50,.43)
+}
+.hero{background:var(--paper);color:var(--text)}
+.hero .stage{isolation:isolate}
+.hero .hero-text{color:var(--text);gap:calc(var(--u)*1.2)}
+.hero .kicker{font-weight:700;color:#946c2e;font-size:calc(var(--u)*4);letter-spacing:.02em}
+.hero .names{font-size:calc(var(--u)*15.4);color:#234e70;line-height:1.22;text-shadow:0 1px 0 #fff8e7;white-space:nowrap}
+.hero .names i,.sign i{color:#a77b36;font-size:.68em}
+.hero .rule{margin:calc(var(--u)*2) 0;gap:12px}
+.hero .rule::before,.hero .rule::after{background:linear-gradient(90deg,transparent,#a57d3f)}
+.hero .rule::after{transform:scaleX(-1)}
+.hero .rule i{width:8px;height:8px;background:#a57d3f;box-shadow:0 0 0 3px rgba(165,125,63,.15)}
+.hero .when{font-size:calc(var(--u)*4.8);font-weight:700;line-height:1.8}
+.hero .where{font-size:calc(var(--u)*4.5);line-height:1.6;color:#425766}
+.hero .hint{font-size:13px;margin-top:3px}
+main{background:linear-gradient(180deg,#fbf5e9,#f5ead8 43%,#fbf5e9);color:var(--text);gap:58px;padding-top:43px}
+main section{gap:18px}
+main .lead,main .end{color:#234e70}
+main .arch{background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(242,232,211,.6));box-shadow:0 14px 36px rgba(35,78,112,.08)}
+main .arch dt{font-weight:700}
+main .orn i{box-shadow:0 0 0 4px rgba(152,112,50,.12)}
+main .pearl{background:radial-gradient(circle at 32% 24%,#fffdf8,#f4ecd7 58%,#dfcba3 100%);box-shadow:0 6px 17px rgba(39,72,92,.13),inset 0 0 0 1px rgba(152,112,50,.32)}
+main .pearl span{color:#645a49}
+main .btn{background:#234e70;color:#fffaf0;border-color:#234e70;box-shadow:0 6px 18px rgba(35,78,112,.13)}
+main .btn.ghost{background:transparent;color:#234e70;border-color:#987032;box-shadow:none}
+main .month,main .rsvp{background:rgba(255,253,245,.8);box-shadow:0 12px 35px rgba(35,78,112,.07);border-radius:8px}
+main .grid .on::before{background:radial-gradient(circle at 35% 30%,#426e94,#234e70);box-shadow:0 0 0 3px #e6cf9f}
+main .rsvp input[type=text],main .seg label,main .step button{border-color:rgba(35,78,112,.42)}
+main .outro{aspect-ratio:851/530;margin-top:-10px}
+main .outro img{height:100%;object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%);mask-image:linear-gradient(180deg,transparent,#000 18%)}
+body:not(.intro){background:#fbf5e9}
+@media(max-width:340px){main .pearls{gap:7px}main .pearl{width:65px;height:65px}}
 </style>
 <main>
   <section>
@@ -225,8 +256,7 @@ body:not(.intro) #music{display:flex}
     <p class="sign"><span>شهد</span><i>&amp;</i><span>أحمد</span></p>
   </section>
   <div class="outro">
-    <img src="img/garden.webp" alt="" loading="lazy">
-    <i class="glow" style="left:11.4%;top:38.6%"></i><i class="glow" style="left:88.5%;top:38.6%;animation-delay:-1.3s"></i>
+    <img src="img/mediterranean.webp" alt="" loading="lazy">
   </div>
 </main>
 <button id="music" type="button" aria-label="إيقاف الموسيقى أو تشغيلها"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 17.5V5.6l11-2.4v11.6a3.1 2.6 0 1 1-1.6-2.3V7.1L10.6 8.8v9.4A3.1 2.6 0 1 1 9 17.5z"/></svg></button>
