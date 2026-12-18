@@ -6,7 +6,7 @@
 <title>دعوة عقد قران شهد وأحمد</title>
 <meta name="description" content="دعوة عقد قران شهد وأحمد، الاثنين 28 كانون الأول 2026، الثالثة مساءً في قاعة صدف.">
 <meta name="theme-color" content="#fbf5e9">
-<link rel="preload" as="image" href="img/intro.webp">
+<link rel="preload" as="image" href="img/intro-2.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/aref-ruqaa-arabic-700-normal.woff2">
 <style>
 /* لوحة الدعوة وفيديو الظرف */
@@ -45,12 +45,14 @@ body.intro #fx{visibility:hidden}
 
 <style>
 /* الافتتاحية: فيديو الظرف والختم */
-#gate{position:fixed;inset:0;z-index:50;background:var(--paper);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;transition:opacity 1.25s ease}
+#gate{position:fixed;inset:0;z-index:50;background:#fbf5e9;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;transition:opacity .9s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#veil{position:absolute;inset:0;background:#fbf5e9;opacity:0;transition:opacity .5s ease;pointer-events:none}
+.veil #veil{opacity:1}
 #gate.out{opacity:0;pointer-events:none}
-.g-bg{position:absolute;inset:0;background:url(img/intro-blur.jpg) center/cover;transition:opacity 1.8s}
+.g-bg{position:absolute;inset:0;background:url(img/intro-2-blur.jpg) center/cover;transition:opacity 1.8s}
 .fade .g-bg{opacity:0}
 .vwrap{position:relative;flex:none;width:100%;height:100%}
-.vwrap video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:var(--paper) url(img/intro.webp) center/cover;transform:translateZ(0)}
+.vwrap video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;background:#fbf5e9 url(img/intro-2.webp) center/cover;transform:translateZ(0)}
 .ring{width:calc(max(100vw,56.25vh)*.22);visibility:hidden}
 .ready .ring{visibility:visible}
 @media (min-aspect-ratio:3/4){.vwrap{width:auto;aspect-ratio:9/16}.ring{width:22%}}
@@ -62,15 +64,15 @@ body.intro #fx{visibility:hidden}
 .g-names{font-family:var(--names);font-weight:700;font-size:42px;line-height:1.5;color:var(--ink);display:flex;align-items:center;gap:.22em}
 .g-names i,.names i,.sign i{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-size:.52em;line-height:1;color:var(--rose)}
 .g-hint{font-family:var(--ui);font-weight:700;font-size:14.5px;line-height:1.6;color:var(--ink)}
-.go #open,.go .ring{opacity:0;pointer-events:none;animation:none;visibility:hidden}
-.go #open{transition:opacity .45s,transform .55s,visibility 0s .5s}
-#gate:not(.ready){cursor:progress}
+.go #open{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .3s,transform .4s,visibility 0s .35s}
+.go .ring{animation:tap .45s ease-out forwards}
+@keyframes tap{from{transform:translate(-50%,-50%) scale(1);opacity:1}to{transform:translate(-50%,-50%) scale(2);opacity:0}}
 .go #open{transform:translateX(-50%) translateY(16px)}
 </style>
 <div id="gate" class="ready">
   <div class="g-bg"></div>
   <div class="vwrap">
-    <video id="vid" muted playsinline webkit-playsinline preload="auto" poster="img/intro.webp" disablepictureinpicture aria-label="ظرف ورقي مختوم بختم شمع ذهبي بين ورد جوري وياسمين، ينكسر الختم وينفتح الظرف"></video>
+    <video id="vid" muted playsinline webkit-playsinline preload="auto" poster="img/intro-2.webp" src="media/intro-2.mp4" disablepictureinpicture aria-label="ظرف ورقي مختوم بختم شمع ذهبي بين ورد جوري وياسمين، ينكسر الختم وينفتح الظرف"></video>
     <i class="ring"></i>
   </div>
   <button id="open" type="button">
@@ -78,6 +80,7 @@ body.intro #fx{visibility:hidden}
     <span class="g-names"><span>شهد</span><i>&amp;</i><span>أحمد</span></span>
     <span class="g-hint" id="gHint">اضغط الختم لفتح الدعوة</span>
   </button>
+  <div id="veil"></div>
 </div>
 
 <style>
@@ -97,7 +100,7 @@ body.intro #fx{visibility:hidden}
 .where{font-size:calc(var(--u)*4.3);line-height:1.75}
 .hint{font-family:var(--ui);font-weight:500;font-size:12.5px;line-height:1.6;color:var(--gold);padding:6px 0 2px}
 /* لحظة الوصول */
-.opened .hero .art{animation:arrive 2.4s cubic-bezier(.2,.7,.2,1) both}
+.opened .hero .art{animation:arrive 2.4s cubic-bezier(.2,.7,.2,1) both;will-change:transform}
 @keyframes arrive{from{transform:scale(1.08)}}
 .opened .p{animation:rise 1.3s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*160ms + 900ms)}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
@@ -327,17 +330,18 @@ rsvpLink();
 const fx=$('fx'),ctx=fx.getContext('2d');let W,H,D,petals=[],motes=[];
 const PC=['#d49782','#f3c1a0','#f2c7b2','#eedab6'];
 function mk(top){return{x:Math.random()*W,y:top?-20:Math.random()*H,r:5+Math.random()*6,vy:.25+Math.random()*.4,sw:Math.random()*6.28,ro:Math.random()*6.28,vr:(Math.random()-.5)*.02,c:PC[Math.floor(Math.random()*4)]}}
-function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;fx.width=W*D;fx.height=H*D;ctx.setTransform(D,0,0,D,0,0);
+const glowS=document.createElement('canvas');glowS.width=glowS.height=32;{const g=glowS.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,230,175,1)');gr.addColorStop(.35,'rgba(255,205,120,.55)');gr.addColorStop(1,'rgba(255,200,110,0)');g.fillStyle=gr;g.fillRect(0,0,32,32)}
+let lastT=0;
+function size(){D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;fx.width=W*D;fx.height=H*D;ctx.setTransform(D,0,0,D,0,0);
   petals=Array.from({length:10},()=>mk(false));
   motes=Array.from({length:16},()=>({x:Math.random()*W,y:Math.random()*H*.62,r:1+Math.random()*1.8,p:Math.random()*6.28,s:.5+Math.random(),vx:(Math.random()-.5)*.12,vy:-.05-Math.random()*.12}))}
 function petal(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.ro);ctx.scale(1,.55+.45*Math.sin(p.sw*1.7));ctx.globalAlpha=.50;ctx.fillStyle=p.c;ctx.beginPath();ctx.moveTo(0,-p.r);ctx.bezierCurveTo(p.r*.95,-p.r*.7,p.r*.8,p.r*.6,0,p.r);ctx.bezierCurveTo(-p.r*.8,p.r*.6,-p.r*.95,-p.r*.7,0,-p.r);ctx.fill();ctx.restore()}
 function frame(t){
-  if(document.body.classList.contains('intro')){requestAnimationFrame(frame);return}
-  ctx.clearRect(0,0,W,H);
+  if(document.body.classList.contains('intro')||t-lastT<31){requestAnimationFrame(frame);return}
+  lastT=t;ctx.clearRect(0,0,W,H);
   const top=Math.max(0,1-scrollY/(H*.7));
-  if(top>0){ctx.fillStyle='#ffe2a6';ctx.shadowColor='rgba(255,200,110,.95)';ctx.shadowBlur=9;
-    for(const m of motes){m.x+=m.vx;m.y+=m.vy;if(m.y<-5){m.y=H*.62;m.x=Math.random()*W}const a=Math.max(0,Math.sin(t/1000*m.s+m.p));ctx.globalAlpha=a*top*.9;ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,7);ctx.fill()}ctx.shadowBlur=0;ctx.globalAlpha=1}
-  for(let i=0;i<petals.length;i++){const p=petals[i];p.y+=p.vy;p.sw+=.014;p.x+=Math.sin(p.sw)*.4;p.ro+=p.vr;if(p.y>H+20)petals[i]=mk(true);petal(p)}
+  if(top>0){for(const m of motes){m.x+=m.vx*2;m.y+=m.vy*2;if(m.y<-5){m.y=H*.62;m.x=Math.random()*W}const a=Math.max(0,Math.sin(t/1000*m.s+m.p)),k=m.r*5;ctx.globalAlpha=a*top*.9;ctx.drawImage(glowS,m.x-k,m.y-k,k*2,k*2)}ctx.globalAlpha=1}
+  for(let i=0;i<petals.length;i++){const p=petals[i];p.y+=p.vy*2;p.sw+=.028;p.x+=Math.sin(p.sw)*.8;p.ro+=p.vr*2;if(p.y>H+20)petals[i]=mk(true);petal(p)}
   if(!reduce)requestAnimationFrame(frame);
 }
 addEventListener('resize',size);size();requestAnimationFrame(frame);
@@ -371,29 +375,28 @@ if(!reduce && 'IntersectionObserver' in window){
   },{threshold:.12});
   document.querySelectorAll('.lead, .wedding-date, .venue-name, .venue-time, #count, .month, .rsvp, .closing').forEach(item=>animator.observe(item));
 }
-/* الافتتاحية: الضغط متاح فوراً. الفيديو يتحمّل بالخلفية، وإذا اكتمل قبل الضغط يشتغل من الذاكرة، وإلا يشتغل مباشرة من الرابط */
-const gate=$('gate'),vid=$('vid'),VSRC='media/intro.mp4',REVEAL_AT=8.3,loader=new AbortController();
-let started=false,shown=false;
-(async()=>{try{
-  const r=await fetch(VSRC,{priority:'high',signal:loader.signal});if(!r.ok)return;
-  const b=await r.blob();if(started)return;
-  vid.src=URL.createObjectURL(b.type?b:new Blob([b],{type:'video/mp4'}));vid.load();
-}catch(e){}})();
+/* الافتتاحية: الفيديو مجهّز مسبقاً (تشغيل صامت ثم توقف) حتى يبدأ فوراً مع الضغط، وينتهي بغطاء ورقي خفيف بدل تلاشي الفيديو نفسه */
+const gate=$('gate'),vid=$('vid'),REVEAL_AT=7.3;
+let started=false,shown=false,primed=false;
+function prime(){if(started||primed||reduce)return;primed=true;
+  try{const pr=vid.play();if(pr&&pr.then)pr.then(()=>{if(!started)vid.pause()}).catch(()=>{})}catch(e){}}
+if(vid.readyState>=3)prime();else vid.addEventListener('canplay',prime,{once:true});
 function done(){gate.remove();document.body.classList.remove('locked','intro')}
+function openCard(){try{vid.pause()}catch(e){}vid.style.visibility='hidden';scrollTo(0,0);document.body.classList.add('opened');gate.classList.add('out');setTimeout(done,950)}
 function reveal(){if(shown)return;shown=true;
-  if(!reduce && wantsMusic && !swan.paused && swan.readyState>0 && Math.abs(swan.currentTime-REVEAL_AT)>1.25)swan.currentTime=REVEAL_AT;
-  scrollTo(0,0);document.body.classList.add('opened');gate.classList.add('out');setTimeout(done,1350)}
-function watch(){if(shown)return;const t=vid.currentTime;if(t>=6.6)gate.classList.add('fade');if(t>=REVEAL_AT||vid.ended){reveal();return}requestAnimationFrame(watch)}
+  if(!reduce && wantsMusic && !swan.paused && swan.readyState>0 && Math.abs(swan.currentTime-REVEAL_AT)>1)swan.currentTime=REVEAL_AT;
+  if(reduce){openCard();return}
+  gate.classList.add('veil');setTimeout(openCard,540)}
+function watch(){if(shown)return;const t=vid.currentTime;if(t>=5.6)gate.classList.add('fade');if(t>=REVEAL_AT||vid.ended){reveal();return}requestAnimationFrame(watch)}
 gate.addEventListener('click',()=>{
   if(started)return;started=true;
-  if(!vid.getAttribute('src')){loader.abort();vid.src=VSRC}
   vid.muted=true;
   playSwan();
   if(reduce){if(swan.readyState>0)swan.currentTime=8.25;reveal();return}
   gate.classList.add('go');
   vid.addEventListener('error',reveal);
   try{const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>reveal())}catch(e){reveal();return}
-  requestAnimationFrame(watch);setTimeout(reveal,15000);
+  requestAnimationFrame(watch);setTimeout(reveal,13000);
 });
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
