@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دعوة شهد وأحمد المائية</title>
-<meta name="claude:search" content="Interactive Arabic wedding contract (aqd qiran) invitation for Shahad and Ahmed. Tap the gold wax seal to play a realistic envelope opening, then arrive at a luxury Mediterranean coastal villa illustration in ivory, gold and royal blue with the names, date, time and hall. Below are a countdown, a December calendar with the day circled, and an attendance reply sent by WhatsApp. Glowing lanterns, drifting petals and soft music. A digital invitation, e-invite.">
+<title>دعوة عقد قران شهد وأحمد</title>
+<meta name="claude:search" content="Interactive Arabic wedding contract (aqd qiran) invitation for Shahad and Ahmed. Tap the gold wax seal to play a realistic envelope opening, then arrive at a luxury Mediterranean coastal villa illustration in ivory, gold and royal blue with the names, date, time and hall. Below are a countdown, a December calendar with the day circled, and an attendance reply sent by WhatsApp. A sailboat, painted roses and optional Swan Lake music. A digital invitation, e-invite.">
 <style>
-/* مكان ساحر بالألوان المائية: مدخل الحديقة ثم قصر البحيرة، والنص بحبر بني دافئ على نفس ورق اللوحة، عمود واحد */
+/* لوحة الدعوة وفيديو الظرف */
 :root{
   color-scheme:light;
   --paper:#fbf4ec; --ink:#5c3b37; --text:#6f5a53; --rose:#b65a6c; --gold:#ac8748; --line:rgba(172,135,72,.5);
@@ -63,7 +63,7 @@ body.intro #fx{visibility:hidden}
 <div id="gate">
   <div class="g-bg"></div>
   <div class="vwrap">
-    <video id="vid" playsinline webkit-playsinline preload="auto" poster="img/intro.webp" src="media/intro.mp4" aria-label="ظرف ورقي مختوم بختم شمع ذهبي بين ورد جوري وياسمين، ينكسر الختم وينفتح الظرف"></video>
+    <video id="vid" muted playsinline webkit-playsinline preload="auto" poster="img/intro.webp" src="media/intro.mp4" aria-label="ظرف ورقي مختوم بختم شمع ذهبي بين ورد جوري وياسمين، ينكسر الختم وينفتح الظرف"></video>
     <i class="ring"></i>
   </div>
   <button id="open" type="button">
@@ -114,60 +114,6 @@ body.intro #fx{visibility:hidden}
 </header>
 
 <style>
-main{display:flex;flex-direction:column;align-items:center;gap:48px;padding:30px 20px 0;text-align:center}
-main section{width:min(100%,410px);display:flex;flex-direction:column;align-items:center;gap:14px}
-h2{font-family:var(--serif);font-weight:700;font-size:27px;line-height:1.6;color:var(--ink)}
-.lead{font-size:21px;line-height:2.15;max-width:19em;text-wrap:balance}
-.orn{display:flex;align-items:center;gap:10px;color:var(--gold)}
-.orn::before,.orn::after{content:"";width:54px;height:1px;background:currentColor;opacity:.7}
-.orn i{width:7px;height:7px;transform:rotate(45deg);background:currentColor}
-.arch{width:100%;padding:46px 26px 28px;border:1px solid var(--gold);border-radius:205px 205px 10px 10px;position:relative;background:rgba(255,255,255,.5)}
-.arch::before{content:"";position:absolute;inset:7px;border:1px solid var(--line);border-radius:198px 198px 6px 6px;pointer-events:none}
-.arch dl{display:grid}
-.arch div{padding:12px 0;border-bottom:1px solid rgba(172,135,72,.3)}
-.arch div:last-child{border-bottom:0}
-.arch dt{font-family:var(--ui);font-weight:500;font-size:13.5px;line-height:1.6;color:var(--gold)}
-.arch dd{font-size:23px;line-height:1.7;font-weight:700;color:var(--ink)}
-.pearls{display:flex;justify-content:center;gap:12px}
-.pearl{width:74px;height:74px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 34% 28%,#fff 0,#fdf6ef 30%,#f1ddd2 72%,#dfc3b8 100%);box-shadow:0 8px 14px rgba(140,95,80,.2),inset 0 0 0 1px rgba(255,255,255,.7)}
-.pearl b{font-family:var(--ui);font-weight:700;font-size:23px;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums;direction:ltr}
-.pearl span{font-family:var(--ui);font-weight:500;font-size:11.5px;line-height:1.3;color:#96796a}
-.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--ink);cursor:pointer;font-family:var(--ui);font-weight:700;font-size:15.5px;line-height:1.4;color:var(--paper);background:var(--ink);padding:12px 28px;border-radius:999px}
-.btn.ghost{background:none;color:var(--ink)}
-.btn.wide{width:100%}
-.month{width:min(100%,330px);padding:16px 14px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.5)}
-.month h3{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.6;color:var(--ink);margin-bottom:6px}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px;font-family:var(--ui);font-weight:500;font-size:14.5px;line-height:1}
-.grid span{height:36px;display:flex;align-items:center;justify-content:center;position:relative}
-.grid .h{color:var(--gold);font-size:12.5px}
-.grid .on{color:#fff;font-weight:700;isolation:isolate}
-.grid .on::before{content:"";position:absolute;width:35px;height:34px;z-index:-1;background:radial-gradient(circle at 40% 35%,#d98795,#b65a6c);border-radius:52% 48% 55% 45%/48% 54% 46% 52%;box-shadow:0 0 0 4px rgba(182,90,108,.16)}
-.rsvp{width:min(100%,410px);border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.55);padding:24px 20px 18px;display:grid;gap:14px;text-align:start}
-.rsvp h2{text-align:center}
-.rsvp .sub{text-align:center;font-size:17px;line-height:1.7;margin-top:-10px}
-.rsvp label.t,.rsvp legend{font-family:var(--ui);font-size:13.5px;font-weight:700;color:var(--ink);padding:0;margin-bottom:5px;display:block;line-height:1.6}
-.rsvp input[type=text]{width:100%;font-family:var(--ui);font-weight:500;font-size:16px;color:var(--ink);padding:11px 14px;border-radius:10px;border:1px solid rgba(92,59,55,.4);background:#fffdfa}
-.rsvp fieldset{border:0;padding:0;min-width:0}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label{display:block;text-align:center;padding:10px 0;border-radius:10px;border:1px solid rgba(92,59,55,.4);background:#fffdfa;font-family:var(--ui);font-weight:500;font-size:15.5px;line-height:1.4;cursor:pointer}
-.seg input:checked+label{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.seg input:focus-visible+label{outline:2px solid var(--ink);outline-offset:3px}
-.step{display:flex;align-items:center;gap:10px}
-.step button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(92,59,55,.4);background:#fffdfa;font-size:22px;line-height:1;color:var(--ink);cursor:pointer}
-.step input{width:54px;text-align:center;font-family:var(--ui);font-size:21px;font-weight:700;border:0;background:none;color:var(--ink);-moz-appearance:textfield}
-.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none}
-.err{font-family:var(--ui);font-weight:500;color:var(--rose);font-size:14px;min-height:1.5em;line-height:1.5;text-align:center}
-.end{font-size:23px;line-height:2.1;color:var(--ink);max-width:16em;text-wrap:balance}
-.sign{font-family:var(--names);font-weight:700;font-size:38px;line-height:1.5;color:var(--ink);display:flex;align-items:center;gap:.22em}
-.outro{position:relative;width:min(100vw,480px);aspect-ratio:940/1075;overflow:hidden;margin:-18px -20px 0}
-.outro img{width:100%;max-width:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 6%,#000 90%,transparent);mask-image:linear-gradient(180deg,transparent,#000 6%,#000 90%,transparent)}
-#music{position:fixed;inset-inline-start:16px;bottom:16px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);cursor:pointer;background:rgba(255,253,250,.94);box-shadow:0 6px 14px rgba(92,59,55,.2);display:none;align-items:center;justify-content:center;color:var(--ink)}
-#music svg{width:21px;height:21px}
-#music.off svg{opacity:.4}
-#music.off::after{content:"";position:absolute;width:26px;height:1.5px;background:var(--ink);transform:rotate(-45deg)}
-body:not(.intro) #music{display:flex}
-
 /* Royal Mediterranean invitation theme — does not affect the envelope intro. */
 .hero,main,#music{
   --paper:#fbf5e9;--ink:#234e70;--text:#384e59;--gold:#987032;--rose:#a27b42;--line:rgba(152,112,50,.43)
@@ -185,39 +131,103 @@ body:not(.intro) #music{display:flex}
 .hero .when{font-size:calc(var(--u)*4.8);font-weight:700;line-height:1.8}
 .hero .where{font-size:calc(var(--u)*4.5);line-height:1.6;color:#425766}
 .hero .hint{font-size:13px;margin-top:3px}
-main{background:linear-gradient(180deg,#fbf5e9,#f5ead8 43%,#fbf5e9);color:var(--text);gap:58px;padding-top:43px}
-main section{gap:18px}
-main .lead,main .end{color:#234e70}
-main .arch{background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(242,232,211,.6));box-shadow:0 14px 36px rgba(35,78,112,.08)}
-main .arch dt{font-weight:700}
-main .orn i{box-shadow:0 0 0 4px rgba(152,112,50,.12)}
-main .pearl{background:radial-gradient(circle at 32% 24%,#fffdf8,#f4ecd7 58%,#dfcba3 100%);box-shadow:0 6px 17px rgba(39,72,92,.13),inset 0 0 0 1px rgba(152,112,50,.32)}
-main .pearl span{color:#645a49}
-main .btn{background:#234e70;color:#fffaf0;border-color:#234e70;box-shadow:0 6px 18px rgba(35,78,112,.13)}
-main .btn.ghost{background:transparent;color:#234e70;border-color:#987032;box-shadow:none}
-main .month,main .rsvp{background:rgba(255,253,245,.8);box-shadow:0 12px 35px rgba(35,78,112,.07);border-radius:8px}
-main .grid .on::before{background:radial-gradient(circle at 35% 30%,#426e94,#234e70);box-shadow:0 0 0 3px #e6cf9f}
-main .rsvp input[type=text],main .seg label,main .step button{border-color:rgba(35,78,112,.42)}
-main .outro{aspect-ratio:851/530;margin-top:-10px}
-main .outro img{height:100%;object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%);mask-image:linear-gradient(180deg,transparent,#000 18%)}
 body:not(.intro){background:#fbf5e9}
-@media(max-width:340px){main .pearls{gap:7px}main .pearl{width:65px;height:65px}}
+/* Painted leaves, composed from full-width scenes and flexible paper margins. */
+main{--seascape:url(img/terrace.webp);--villa:url(img/mediterranean.webp);--one:var(--u);--blue:#1f496c;--brass:#896128;--fine:rgba(159,116,48,.56);--sheet:#fff0e1;background:#fbf5e9;color:var(--blue);width:min(100%,480px);margin:auto;text-align:center;isolation:isolate;overflow:hidden}
+main *{min-width:0}
+main section,.page,.closing,.rsvp{position:relative;display:flex;flex-direction:column;align-items:center;width:100%}
+.page{isolation:isolate;--art:var(--seascape);background:var(--sheet)}
+.illustration,.illustration::before,.illustration::after{position:absolute;inset:0;pointer-events:none}
+.illustration{z-index:-1;background:var(--art) center 47% / 100% 186% no-repeat}
+.illustration::before,.illustration::after{content:"";background:var(--art) center top/100% auto no-repeat}
+.illustration::before{bottom:auto;height:calc(76 * var(--u));mask-image:linear-gradient(black 72%,transparent)}
+.illustration::after{top:auto;height:calc(95 * var(--u));background-position:center bottom;mask-image:linear-gradient(transparent,black 23%)}
+.when-page{padding:calc(44 * var(--u)) 12% calc(81 * var(--u));mask-image:linear-gradient(transparent,#000 3%,#000 95%,transparent);background-color:#ffeddd}
+main h2{font:700 clamp(27px,7.8vw,37px)/1.65 var(--names);color:var(--blue)}
+.lead,.end{font-size:clamp(18px,5.3vw,25px);font-weight:400;line-height:1.95;text-wrap:balance;color:var(--blue)}
+.lead span{display:block}
+.orn{display:flex;align-items:center;justify-content:center;gap:calc(3 * var(--u));height:calc(4 * var(--u));margin:calc(4 * var(--u)) auto;color:var(--brass)}
+.orn:before,.orn:after{content:"";height:1px;width:calc(17 * var(--u));background:linear-gradient(90deg,transparent,currentColor)}
+.orn:after{transform:scaleX(-1)}
+.orn i,.orn i:before,.orn i:after{display:block;width:calc(2.2 * var(--u));height:calc(2.2 * var(--u));border:1px solid #ab7b33;transform:rotate(45deg);position:relative;background:#fdf2dc}
+.orn i:before,.orn i:after{content:"";position:absolute;transform:scale(.55);background:#ab7b33;top:-1px;left:-1px}
+.orn i:after{transform:scale(1.7);opacity:.22;background:none}
+.wedding-date{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(3 * var(--u));width:100%;line-height:1.5;font-size:clamp(17px,5vw,24px);font-weight:700}
+.wedding-date>span{padding:calc(1.3 * var(--u)) 0;border-block:1px solid var(--fine);white-space:nowrap}
+.wedding-date strong{display:flex;flex-direction:column;align-items:center;font:italic 400 calc(17 * var(--u))/.89 "Cormorant Garamond",serif;direction:ltr;color:var(--blue)}
+.wedding-date small{margin-top:calc(2 * var(--u));color:var(--brass);letter-spacing:.15em;font:500 calc(3.8 * var(--u))/1.2 var(--ui);letter-spacing:.15em;padding-left:.15em}
+.venue-name{font:700 calc(8.2 * var(--u))/1.5 var(--names);margin-top:calc(3 * var(--u))}
+.venue-time{font:400 clamp(17px,4.9vw,23px)/1.7 var(--serif);margin:calc(1 * var(--u)) 0 calc(3.4 * var(--u))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:45px;padding:11px 22px 9px;background:linear-gradient(110deg,#163e61,#2c5b7e,#163e61);color:#fffbf2;border:1px solid #b89356;box-shadow:inset 0 0 0 3px #1e496e,inset 0 0 0 4px #d4b57785,0 5px 12px #63441f20;border-radius:30px;text-decoration:none;font:700 clamp(14px,3.8vw,17px)/1.55 var(--ui);cursor:pointer;transition:transform .25s ease}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px;margin-top:-3px;stroke:#f2d7a2;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+main .diary{--art:var(--villa);padding:calc(50 * var(--u)) 11.5% calc(14 * var(--u));mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
+.diary .illustration{background-size:105% 295%;background-position:center 51%}
+.diary .illustration:before{height:calc(79 * var(--u));background-size:100% auto;mask-image:linear-gradient(black 50%,transparent 89%)}
+.diary .illustration:after{display:none}
+.pearls{display:grid;grid-template-columns:repeat(4,1fr);width:100%;margin:calc(4 * var(--u)) 0 calc(1 * var(--u));direction:rtl}
+.pearl{display:grid;justify-items:center;gap:9px;position:relative}
+.pearl+.pearl::before{content:"";position:absolute;right:0;top:18%;height:65%;width:1px;background:linear-gradient(transparent,#ab854d 40% 60%,transparent)}
+.pearl b{font:italic 400 calc(11 * var(--u))/1 'Cormorant Garamond',serif;font-variant-numeric:tabular-nums;direction:ltr}
+.pearl span{color:var(--brass);font:700 clamp(12px,3.45vw,16px)/1.4 var(--ui)}
+.diary .orn{margin:calc(6 * var(--u)) auto calc(3 * var(--u))}
+.month{width:100%;padding:calc(2.5 * var(--u)) 0 calc(4 * var(--u))}
+.month h3{font:700 clamp(18px,5vw,24px)/1.65 var(--serif);color:var(--brass);margin-bottom:calc(2 * var(--u))}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);font:500 clamp(15px,4vw,19px)/1 var(--ui);direction:rtl}
+.grid span{height:calc(9.1 * var(--u));display:grid;place-items:center;position:relative;padding-top:3px}
+.grid .h{border-block:1px solid var(--fine);font-size:clamp(13px,3.6vw,17px);font-weight:700;color:var(--brass);margin-bottom:calc(1.4 * var(--u))}
+.grid .on{isolation:isolate;font-weight:700;color:#fff}
+.grid .on::before{content:"";position:absolute;inset:auto;width:calc(8.25 * var(--u));aspect-ratio:1;z-index:-1;border-radius:50%;background:var(--blue);border:1px solid #fff0cf;box-shadow:0 0 0 1px #b78e50,0 2px 6px #213a501e}
+.reply-page{padding:calc(42 * var(--u)) 12% calc(72 * var(--u));mask-image:linear-gradient(transparent,#000 4%)}
+.reply-page .illustration{background-size:109% 207%;background-position:center 50%}
+.reply-page .illustration:before{transform:scaleX(-1);mask-image:linear-gradient(black 55%,transparent)}
+.reply-page .illustration:after{background-image:var(--villa);height:calc(85 * var(--u));mask-image:linear-gradient(transparent,black 32%)}
+.rsvp{gap:calc(4.6 * var(--u))}
+.rsvp .sub{font:400 clamp(17px,4.8vw,22px)/1.65 var(--serif);margin-top:calc(-3 * var(--u))}
+.rsvp label.t,.rsvp legend{display:block;font:700 clamp(14px,3.9vw,18px)/1.6 var(--ui);color:var(--brass);padding:0 0 7px;text-align:center;margin:auto}
+.rsvp>div,.rsvp fieldset{border:0;padding:0;width:100%}
+.rsvp input,.rsvp button{font-family:var(--ui);color:var(--blue)}
+.rsvp input[type=text]{outline-offset:3px;border:0;border-bottom:1px solid var(--fine);border-radius:0;padding:9px 7px 10px;text-align:center;background:linear-gradient(transparent,#fffdf773);width:100%;font-size:17px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label,.step button{display:grid;place-items:center;min-height:44px;padding:3px 0 0;border:1px solid var(--fine);background:#fff8ec8c;font:500 16px/1.5 var(--ui);border-radius:28px;cursor:pointer}
+.seg input:checked+label{background:var(--blue);color:#fffefa;border-color:#ad864d}
+.seg input:focus-visible+label{outline:2px solid var(--blue);outline-offset:2px}
+.step{display:flex;align-items:center;justify-content:center}
+.step button{width:44px;font-size:23px;border-radius:50%}
+.step input{appearance:textfield;-moz-appearance:textfield;font:700 23px/1.4 var(--ui);width:72px;text-align:center;border:0;background:transparent}
+.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none}
+.err{font:700 14px/1.6 var(--ui);color:#8b3542}
+.err:empty{display:none}
+.closing .orn{margin:calc(8 * var(--u)) auto calc(5 * var(--u))}
+.closing .sign{display:flex;align-items:center;gap:.22em;font:700 calc(10.2 * var(--u))/1.5 var(--names);margin-top:calc(4 * var(--u))}
+@media(min-width:510px){main{mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}}
+@media(prefers-reduced-motion:no-preference){
+  .scroll-in{animation:appear 1.2s cubic-bezier(.17,.66,.24,1) both}
+  @keyframes appear{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+}
+#music{position:fixed;right:max(5px,calc(50% - 275px));bottom:calc(12px + env(safe-area-inset-bottom));width:38px;height:38px;padding:0;z-index:40;display:none;align-items:center;justify-content:center;background:#fff8eaf5;color:var(--ink);border:1px solid #ac864d;border-radius:50%;box-shadow:0 2px 7px #51301028;cursor:pointer}
+body:not(.intro) #music{display:flex}
+#music svg{width:18px;height:18px}
+#music[aria-pressed="false"]::after{content:"";position:absolute;width:22px;height:1.7px;background:currentColor;transform:rotate(-45deg);box-shadow:0 1px 1px #fff}
+#music[aria-pressed="true"]{background:#fffbf2;color:#234e70}
+#music:before{content:"";position:absolute;inset:-4px;border-radius:50%}
+@media (max-width:360px){#music{width:32px;height:32px;right:3px}.lead span{font-size:5.45vw}.wedding-date{font-size:4.9vw}.grid span{height:9.7vw}}
 </style>
 <main>
-  <section>
+  <section class="page when-page">
+    <div class="illustration" aria-hidden="true"></div>
+    <p class="lead"><span>بكل الحب والفرح، ندعوكم</span> <span>لمشاركتنا فرحة عقد قراننا،</span> <span>فحضوركم يزيد فرحتنا بهجة</span></p>
     <div class="orn" aria-hidden="true"><i></i></div>
-    <p class="lead">بكل الحب والفرح، ندعوكم لمشاركتنا فرحة عقد قراننا، فحضوركم يزيد فرحتنا بهجة</p>
+    <time class="wedding-date" datetime="2026-12-28" aria-label="الاثنين 28 كانون الأول 2026">
+      <span>الاثنين</span><strong>28<small>2026</small></strong><span>كانون الأول</span>
+    </time>
+    <p class="venue-name">قاعة صدف</p>
+    <time class="venue-time" datetime="15:00">الثالثة مساءً</time>
+    <a class="btn" id="map" href="#" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.9"/></svg>افتح الخريطة</a>
   </section>
-  <section>
-    <div class="arch">
-      <dl>
-        <div><dt>اليوم</dt><dd>الاثنين 28 كانون الأول 2026</dd></div>
-        <div><dt>الساعة</dt><dd>الثالثة مساءً</dd></div>
-        <div><dt>المكان</dt><dd>قاعة صدف</dd></div>
-      </dl>
-    </div>
-    <a class="btn ghost" id="map" href="#" target="_blank" rel="noopener">افتح الخريطة</a>
-  </section>
+  <div class="page diary">
+    <div class="illustration" aria-hidden="true"></div>
   <section id="count">
     <h2>باقي على الموعد</h2>
     <div class="pearls">
@@ -231,8 +241,11 @@ body:not(.intro){background:#fbf5e9}
     <div class="orn" aria-hidden="true"><i></i></div>
     <h2>احفظ الموعد</h2>
     <div class="month"><h3>كانون الأول 2026</h3><div class="grid" id="grid" aria-label="تقويم كانون الأول 2026، يوم 28 معلَّم"></div></div>
-    <a class="btn" id="cal" href="#" target="_blank" rel="noopener">أضف الموعد إلى التقويم</a>
+    <a class="btn" id="cal" href="#" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M7 3v4m10-4v4M9 15.5l2 2 4-4"/></svg>أضف الموعد إلى التقويم</a>
   </section>
+  </div>
+  <div class="page reply-page">
+    <div class="illustration" aria-hidden="true"></div>
   <form class="rsvp" id="rsvp" novalidate>
     <h2>تأكيد الحضور</h2>
     <p class="sub">يسعدنا أن نعرف بحضوركم</p>
@@ -250,16 +263,15 @@ body:not(.intro){background:#fbf5e9}
     <a class="btn wide" id="rsvp-send" href="https://wa.me/" target="_blank" rel="noopener">أرسل التأكيد عبر واتساب</a>
     <p class="err" id="rsvp-err" role="alert"></p>
   </form>
-  <section>
+  <section class="closing">
     <div class="orn" aria-hidden="true"><i></i></div>
     <p class="end">جعله الله عقداً ميموناً لا يخيب، وعمراً هانئاً تمتد فيه المسرات</p>
     <p class="sign"><span>شهد</span><i>&amp;</i><span>أحمد</span></p>
   </section>
-  <div class="outro">
-    <img src="img/mediterranean.webp" alt="" loading="lazy">
   </div>
 </main>
-<button id="music" type="button" aria-label="إيقاف الموسيقى أو تشغيلها"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 17.5V5.6l11-2.4v11.6a3.1 2.6 0 1 1-1.6-2.3V7.1L10.6 8.8v9.4A3.1 2.6 0 1 1 9 17.5z"/></svg></button>
+<audio id="swan" src="media/swan-lake.m4a" preload="auto" loop></audio>
+<button id="music" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 17.5V5.6l11-2.4v11.6a3.1 2.6 0 1 1-1.6-2.3V7.1L10.6 8.8v9.4A3.1 2.6 0 1 1 9 17.5z"/></svg></button>
 
 <script>
 const WHEN=new Date('2026-12-28T15:00:00+03:00');
@@ -306,12 +318,12 @@ rsvpLink();
 
 /* بتلات ورد ونقاط ضوء */
 const fx=$('fx'),ctx=fx.getContext('2d');let W,H,D,petals=[],motes=[];
-const PC=['#eba3ad','#f3b9ad','#e58fa6','#f6cbbd'];
+const PC=['#d49782','#f3c1a0','#f2c7b2','#eedab6'];
 function mk(top){return{x:Math.random()*W,y:top?-20:Math.random()*H,r:5+Math.random()*6,vy:.25+Math.random()*.4,sw:Math.random()*6.28,ro:Math.random()*6.28,vr:(Math.random()-.5)*.02,c:PC[Math.floor(Math.random()*4)]}}
 function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;fx.width=W*D;fx.height=H*D;ctx.setTransform(D,0,0,D,0,0);
   petals=Array.from({length:10},()=>mk(false));
   motes=Array.from({length:16},()=>({x:Math.random()*W,y:Math.random()*H*.62,r:1+Math.random()*1.8,p:Math.random()*6.28,s:.5+Math.random(),vx:(Math.random()-.5)*.12,vy:-.05-Math.random()*.12}))}
-function petal(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.ro);ctx.scale(1,.55+.45*Math.sin(p.sw*1.7));ctx.globalAlpha=.7;ctx.fillStyle=p.c;ctx.beginPath();ctx.moveTo(0,-p.r);ctx.bezierCurveTo(p.r*.95,-p.r*.7,p.r*.8,p.r*.6,0,p.r);ctx.bezierCurveTo(-p.r*.8,p.r*.6,-p.r*.95,-p.r*.7,0,-p.r);ctx.fill();ctx.restore()}
+function petal(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.ro);ctx.scale(1,.55+.45*Math.sin(p.sw*1.7));ctx.globalAlpha=.50;ctx.fillStyle=p.c;ctx.beginPath();ctx.moveTo(0,-p.r);ctx.bezierCurveTo(p.r*.95,-p.r*.7,p.r*.8,p.r*.6,0,p.r);ctx.bezierCurveTo(-p.r*.8,p.r*.6,-p.r*.95,-p.r*.7,0,-p.r);ctx.fill();ctx.restore()}
 function frame(t){
   ctx.clearRect(0,0,W,H);
   const top=Math.max(0,1-scrollY/(H*.7));
@@ -322,38 +334,47 @@ function frame(t){
 }
 addEventListener('resize',size);size();requestAnimationFrame(frame);
 
-/* موسيقى هادئة مولّدة داخل الصفحة */
-let AC,master,nextT=0,barI=0,loop=0,playing=false,sched;
-const hz=n=>440*Math.pow(2,(n-69)/12),BEAT=.66;
-const BARS=[[50,[66,69],[[0,78,2],[2,81,1]]],[49,[64,69],[[0,76,2],[2,81,1]]],[47,[62,66],[[0,74,2],[2,78,1]]],[43,[62,67],[[0,71,2],[2,74,1]]],
-            [54,[62,69],[[0,81,2],[2,78,1]]],[52,[64,67],[[0,79,2],[2,76,1]]],[45,[61,67],[[0,76,1],[1,73,1],[2,76,1]]],[50,[66,69],[[0,74,3]]]];
-function pluck(n,t,v,d){for(const [ty,m,g,dd] of [['triangle',1,1,1],['sine',2,.2,.5],['sine',3,.06,.25]]){const o=AC.createOscillator(),e=AC.createGain();o.type=ty;o.frequency.value=hz(n)*m;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v*g,t+.008);e.gain.exponentialRampToValueAtTime(.0004,t+d*dd);o.connect(e).connect(master);o.start(t);o.stop(t+d*dd+.05)}}
-function schedule(){while(nextT<AC.currentTime+1.4){const [b,ar,mel]=BARS[barI],up=loop%2?12:0;
-  pluck(b,nextT,.5,3.4);pluck(ar[0],nextT+BEAT,.24,2.4);pluck(ar[1],nextT+BEAT*2,.24,2.4);
-  for(const [bt,n,len] of mel)pluck(n+up,nextT+bt*BEAT,.36,1.8+len*.8);
-  nextT+=BEAT*3;barI++;if(barI===BARS.length){barI=0;loop++}}}
-function musicPrime(){try{if(!AC){musicBuild()}AC.resume()}catch(e){}}
-function musicBuild(){{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0;
-    const dry=AC.createGain();dry.gain.value=.8;master.connect(dry).connect(AC.destination);
-    const len=AC.sampleRate*2.8,buf=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
-    const cv=AC.createConvolver(),wet=AC.createGain();cv.buffer=buf;wet.gain.value=.36;master.connect(cv).connect(wet).connect(AC.destination)}}
-function musicStart(){try{
-  if(!AC)musicBuild();
-  AC.resume();nextT=AC.currentTime+.15;master.gain.cancelScheduledValues(AC.currentTime);master.gain.linearRampToValueAtTime(.17,AC.currentTime+.9);
-  clearInterval(sched);sched=setInterval(schedule,250);schedule();playing=true}catch(e){playing=false}
-  $('music').classList.toggle('off',!playing)}
-function musicStop(){if(!AC)return;clearInterval(sched);master.gain.cancelScheduledValues(AC.currentTime);master.gain.linearRampToValueAtTime(0,AC.currentTime+.4);setTimeout(()=>{if(!playing)AC.suspend()},600);playing=false;$('music').classList.add('off')}
-$('music').addEventListener('click',()=>playing?musicStop():musicStart());
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)musicStop()});
-
+/* Play from the same user gesture as the muted envelope. The orchestral entry is 8.45s in. */
+const audioToggle=$('music'),swan=$('swan');
+let wantsMusic=false;
+function refreshAudio(){
+  const active=!swan.paused && !swan.ended && !swan.error;
+  audioToggle.setAttribute('aria-pressed',String(active));
+  audioToggle.setAttribute('aria-label',active?'إيقاف الموسيقى':'تشغيل الموسيقى');
+}
+function playSwan(){
+  wantsMusic=true;
+  const attempt=swan.play();
+  if(attempt)attempt.catch(refreshAudio);
+}
+['playing','pause','error','ended'].forEach(name=>swan.addEventListener(name,refreshAudio));
+audioToggle.addEventListener('click',()=>{
+  if(swan.paused){playSwan()}else{wantsMusic=false;swan.pause()}
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)swan.pause();
+  else if(wantsMusic)playSwan()
+});
+if(!reduce && 'IntersectionObserver' in window){
+  const animator=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries)if(isIntersecting){
+      target.classList.add('scroll-in');animator.unobserve(target)
+    }
+  },{threshold:.12});
+  document.querySelectorAll('.lead, .wedding-date, .venue-name, .venue-time, #count, .month, .rsvp, .closing').forEach(item=>animator.observe(item));
+}
 /* الافتتاحية: يشتغل الفيديو ثم تظهر البطاقة */
 const gate=$('gate'),vid=$('vid');let started=false,shown=false;
 function done(){gate.remove();document.body.classList.remove('locked','intro')}
-function reveal(){if(shown)return;shown=true;musicStart();scrollTo(0,0);document.body.classList.add('opened');gate.classList.add('out');setTimeout(done,1350)}
+function reveal(){if(shown)return;shown=true;
+  if(!reduce && wantsMusic && !swan.paused && swan.readyState>0 && Math.abs(swan.currentTime-7.6)>1.25)swan.currentTime=7.6;
+  scrollTo(0,0);document.body.classList.add('opened');gate.classList.add('out');setTimeout(done,1350)}
 function watch(){if(shown)return;const t=vid.currentTime;if(t>=6.6)gate.classList.add('fade');if(t>=8.5||vid.ended){reveal();return}requestAnimationFrame(watch)}
 gate.addEventListener('click',()=>{
-  if(started)return;started=true;musicPrime();
-  if(reduce){reveal();return}
+  if(started)return;started=true;
+  vid.muted=true;
+  playSwan();
+  if(reduce){if(swan.readyState>0)swan.currentTime=8.25;reveal();return}
   gate.classList.add('go');
   try{vid.playbackRate=1.12;const pr=vid.play();if(pr&&pr.catch)pr.catch(()=>reveal())}catch(e){reveal();return}
   vid.addEventListener('error',reveal);
