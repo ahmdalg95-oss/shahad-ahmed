@@ -67,7 +67,7 @@ body.intro #fx{visibility:hidden}
 #gate:not(.ready){cursor:progress}
 .go #open{transform:translateX(-50%) translateY(16px)}
 </style>
-<div id="gate">
+<div id="gate" class="ready">
   <div class="g-bg"></div>
   <div class="vwrap">
     <video id="vid" muted playsinline webkit-playsinline preload="auto" poster="img/intro.webp" disablepictureinpicture aria-label="ظرف ورقي مختوم بختم شمع ذهبي بين ورد جوري وياسمين، ينكسر الختم وينفتح الظرف"></video>
@@ -76,7 +76,7 @@ body.intro #fx{visibility:hidden}
   <button id="open" type="button">
     <span class="g-kick">دعوة عقد قران</span>
     <span class="g-names"><span>شهد</span><i>&amp;</i><span>أحمد</span></span>
-    <span class="g-hint" id="gHint">جاري تجهيز الدعوة</span>
+    <span class="g-hint" id="gHint">اضغط الختم لفتح الدعوة</span>
   </button>
 </div>
 
@@ -371,28 +371,22 @@ if(!reduce && 'IntersectionObserver' in window){
   },{threshold:.12});
   document.querySelectorAll('.lead, .wedding-date, .venue-name, .venue-time, #count, .month, .rsvp, .closing').forEach(item=>animator.observe(item));
 }
-/* الافتتاحية: الفيديو يتحمّل كاملاً قبل السماح بالضغط، ثم يشتغل بسرعته الأصلية وتظهر البطاقة */
-const gate=$('gate'),vid=$('vid'),hint=$('gHint'),VSRC='media/intro.mp4',REVEAL_AT=8.3;
-let started=false,shown=false,ready=false;
-function setReady(){if(ready)return;ready=true;gate.classList.add('ready');hint.textContent='اضغط الختم لفتح الدعوة'}
-function useStream(){if(vid.getAttribute('src'))return;vid.src=VSRC;vid.load();vid.addEventListener('canplaythrough',setReady,{once:true});setTimeout(setReady,3500)}
+/* الافتتاحية: الضغط متاح فوراً. الفيديو يتحمّل بالخلفية، وإذا اكتمل قبل الضغط يشتغل من الذاكرة، وإلا يشتغل مباشرة من الرابط */
+const gate=$('gate'),vid=$('vid'),VSRC='media/intro.mp4',REVEAL_AT=8.3,loader=new AbortController();
+let started=false,shown=false;
 (async()=>{try{
-  const r=await fetch(VSRC,{priority:'high'});if(!r.ok||!r.body)throw 0;
-  const total=+r.headers.get('content-length')||0,rd=r.body.getReader(),parts=[];let got=0;
-  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;
-    if(total&&!ready)hint.textContent='جاري تجهيز الدعوة '+Math.min(99,Math.round(got/total*100))+'%'}
-  if(started||vid.getAttribute('src'))return;
-  vid.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));vid.load();
-  vid.addEventListener('loadeddata',setReady,{once:true});setTimeout(setReady,1200);
-}catch(e){useStream()}})();
-setTimeout(()=>{if(!ready)useStream()},14000);
+  const r=await fetch(VSRC,{priority:'high',signal:loader.signal});if(!r.ok)return;
+  const b=await r.blob();if(started)return;
+  vid.src=URL.createObjectURL(b.type?b:new Blob([b],{type:'video/mp4'}));vid.load();
+}catch(e){}})();
 function done(){gate.remove();document.body.classList.remove('locked','intro')}
 function reveal(){if(shown)return;shown=true;
   if(!reduce && wantsMusic && !swan.paused && swan.readyState>0 && Math.abs(swan.currentTime-REVEAL_AT)>1.25)swan.currentTime=REVEAL_AT;
   scrollTo(0,0);document.body.classList.add('opened');gate.classList.add('out');setTimeout(done,1350)}
 function watch(){if(shown)return;const t=vid.currentTime;if(t>=6.6)gate.classList.add('fade');if(t>=REVEAL_AT||vid.ended){reveal();return}requestAnimationFrame(watch)}
 gate.addEventListener('click',()=>{
-  if(started||!ready)return;started=true;
+  if(started)return;started=true;
+  if(!vid.getAttribute('src')){loader.abort();vid.src=VSRC}
   vid.muted=true;
   playSwan();
   if(reduce){if(swan.readyState>0)swan.currentTime=8.25;reveal();return}
